@@ -1,0 +1,13 @@
+{
+  "name": "fork",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A free chess network. The server is the referee; the client is yours.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "npm --prefix server install",
+    "server": "npm --prefix server start",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  }
+}

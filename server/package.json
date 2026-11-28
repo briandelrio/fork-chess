@@ -1,0 +1,17 @@
+{
+  "name": "fork-server",
+  "version": "0.1.0",
+  "description": "Reference server for the Fork chess network: accounts, pairing, clocks, rules, ratings.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/index.js"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "ws": "^8.23.1"
+  }
+}

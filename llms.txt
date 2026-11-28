@@ -1,0 +1,20 @@
+# Fork
+
+> A free chess network. The server is the referee (accounts, pairing, clocks, rules, Glicko-2 ratings, PGN archive); every player runs a client they own. Coding agents build clients from the starter in this repository in a few minutes.
+
+If your user asked you to make them a Fork client, read AGENTS.md first and follow "Make me a client".
+
+## Docs
+
+- [AGENTS.md](AGENTS.md): step-by-step instructions for coding agents: making a client, changing one, bots, the server
+- [PROTOCOL.md](PROTOCOL.md): the complete protocol (HTTP + one WebSocket, JSON messages, UCI moves)
+- [docs/FAIR_PLAY.md](docs/FAIR_PLAY.md): what clients and accounts may and may not do
+- [docs/IDEAS.md](docs/IDEAS.md): things to build into a client
+- [docs/DEPLOY.md](docs/DEPLOY.md): running a public server
+
+## Code
+
+- [sdk/fork-client.js](sdk/fork-client.js): the client SDK, one file, no dependencies
+- [starter/](starter/): a complete Electron desktop client to copy and customise
+- [server/](server/): the reference server (Node 22+, SQLite)
+- [examples/random-bot.mjs](examples/random-bot.mjs): a minimal bot

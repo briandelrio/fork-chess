@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fork, a free chess network</title>
+<meta name="description" content="A free chess network. The server is the referee; the client is yours. Ask your coding agent to build you one.">
+<style>
+  :root {
+    --bg: #0a0a0a; --fg: #f4f4f4; --fg-2: #a0a0a0; --fg-3: #5f5f5f; --line: #1c1c1c; --line-2: #2a2a2a;
+    --inv: #f4f4f4; --inv-fg: #0a0a0a; --code: #141414;
+    --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #fff; --fg: #0a0a0a; --fg-2: #6b6b6b; --fg-3: #a8a8a8; --line: #efefef; --line-2: #e2e2e2;
+            --inv: #0a0a0a; --inv-fg: #fff; --code: #f6f6f6; color-scheme: light; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 24px 96px; }
+  .mark { font-size: 44px; line-height: 1; }
+  h1 { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; margin: 18px 0 8px; }
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-2); margin: 56px 0 14px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 19px; color: var(--fg-2); }
+  .lede b { color: var(--fg); font-weight: 500; }
+  .live { display: flex; gap: 22px; flex-wrap: wrap; margin: 28px 0 0; color: var(--fg-2); font-size: 14px; }
+  .live b { color: var(--fg); font-weight: 600; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3ecf6e; margin-right: 6px; vertical-align: 1px; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding: 0 0 18px 40px; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 13px; color: var(--fg-2); }
+  .prompt { display: flex; align-items: center; gap: 10px; background: var(--code); border: 1px solid var(--line-2);
+    border-radius: 12px; padding: 12px 12px 12px 16px; margin: 8px 0 4px; font: 14px/1.5 var(--mono); }
+  .prompt code { flex: 1; overflow-wrap: anywhere; }
+  button { font: 500 13px var(--font); color: var(--inv-fg); background: var(--inv); border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  button:active { transform: scale(0.97); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .grid div { background: var(--bg); padding: 16px 18px; }
+  .grid h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+  .grid p { margin: 0; font-size: 14px; color: var(--fg-2); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  td:last-child { text-align: right; color: var(--fg-2); }
+  .faint { color: var(--fg-3); }
+  a { color: var(--fg); text-underline-offset: 3px; text-decoration-color: var(--fg-3); }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--fg-2); display: flex; gap: 18px; flex-wrap: wrap; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 32px; } main { padding-top: 48px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">♞</div>
+  <h1>Fork</h1>
+  <p class="lede">A free chess network. <b>The server is the referee. The client is yours.</b>
+    Ask your coding agent to build you a chess app, make it look and work however you like,
+    and play everyone else here, whatever they built.</p>
+  <div class="live" id="live"><span><span class="dot"></span><b id="online">–</b> online</span><span><b id="playing">–</b> playing now</span><span><b id="games">–</b> games played</span></div>
+
+  <h2>Get a client in a few minutes</h2>
+  <ol>
+    <li>Open Claude Code, or any coding agent that can run commands.</li>
+    <li>Paste this:
+      <div class="prompt"><code id="prompt">Make me a Fork chess client: {{REPO_URL}}</code><button id="copy">Copy</button></div>
+      <span class="faint">It reads the repo, builds you a desktop app, and asks how you'd like it to look.</span></li>
+    <li>Make an account in your new app and press Play. Then keep changing it: themes, sounds, trainers, anything.</li>
+  </ol>
+
+  <h2>What the network does, and what it leaves to you</h2>
+  <div class="grid">
+    <div><h3>The network</h3><p>Accounts, pairing, clocks, the rules, results, Glicko-2 ratings, your full game archive as PGN.</p></div>
+    <div><h3>Your client</h3><p>Everything else. The board, pieces, sounds, animation, trainers, analysis, stats. Yours to change.</p></div>
+  </div>
+
+  <h2>Top blitz ratings</h2>
+  <table id="board"><tr><td class="faint">Nobody has an established rating yet.</td><td></td></tr></table>
+
+  <footer>
+    <span>Free forever: no ads, no premium tier.</span>
+    <a id="donate" href="{{DONATE_URL}}" hidden>Donate to keep the servers on</a>
+    <a href="/PROTOCOL.md">Protocol</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="{{REPO_URL}}">Source</a>
+  </footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const donate = $('donate');
+  if (donate.getAttribute('href').startsWith('http')) donate.hidden = false;
+  $('copy').onclick = async () => {
+    await navigator.clipboard.writeText($('prompt').textContent);
+    $('copy').textContent = 'Copied';
+    setTimeout(() => ($('copy').textContent = 'Copy'), 1500);
+  };
+  async function refresh() {
+    try {
+      const s = await (await fetch('/api/status')).json();
+      $('online').textContent = s.online;
+      $('playing').textContent = s.playing;
+      $('games').textContent = s.games.toLocaleString();
+      const { players } = await (await fetch('/api/leaderboard/blitz')).json();
+      if (players.length) {
+        $('board').innerHTML = '';
+        players.slice(0, 10).forEach((p, i) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${i + 1}. <span></span></td><td>${p.rating}</td>`;
+          tr.querySelector('span').textContent = p.name;
+          $('board').append(tr);
+        });
+      }
+    } catch {}
+  }
+  refresh();
+  setInterval(refresh, 15000);
+</script>
+</body>
+</html>
