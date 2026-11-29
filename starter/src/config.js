@@ -12,7 +12,7 @@ export const CLIENT = {
 };
 
 /** The Fork server to connect to. FORK_SERVER=... overrides it when launching. */
-export const DEFAULT_SERVER = 'http://localhost:8787';
+export const DEFAULT_SERVER = 'https://fork-server-production.up.railway.app';
 
 /** Board palettes. Add your own: a light square, a dark square, and the two highlight colours. */
 export const BOARDS = {

@@ -53,9 +53,19 @@ Then play everyone else, whatever they built.
 | [`examples/`](examples/) | A minimal bot |
 | [`test/`](test/) | End-to-end protocol tests |
 
-## Run it locally
+## Try it
 
-Needs Node 22.12 or newer.
+The public network is at **https://fork-server-production.up.railway.app**.
+Needs Node 22.13 or newer. To try the starter client as-is:
+
+```bash
+cd starter && npm install && npm start
+```
+
+Create an account and press **Play** next to the house bot, a built-in beginner
+bot that's always online, or press a time control to find a human opponent.
+
+## Run your own server
 
 ```bash
 npm run setup
@@ -66,15 +76,9 @@ npm run server
 ```
 
 The server is at http://localhost:8787 (open it in a browser for the landing
-page). In another terminal, try the starter client as-is:
-
-```bash
-cd starter && npm install && npm start
-```
-
-Create an account and press **Play** next to the house bot, a built-in beginner
-bot that's always online. Run a second copy of the client with another account to
-play yourself.
+page). Point the starter at it with `FORK_SERVER=http://localhost:8787 npm start`,
+or type the address on the sign-in screen. Run a second copy of the client with
+another account to play yourself.
 
 ## Tests
 
@@ -95,8 +99,8 @@ donate link in every client).
 
 ## Status
 
-A working prototype: everything above runs and is tested, but no public server
-is deployed yet. See [`docs/DEPLOY.md`](docs/DEPLOY.md).
+A working prototype, with one public server running on Railway. Everything above
+is tested. To run a server of your own, see [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## License
 

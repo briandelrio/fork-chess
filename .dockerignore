@@ -1,0 +1,9 @@
+**/node_modules
+.git
+starter
+test
+examples
+server/data
+*.db
+*.db-shm
+*.db-wal

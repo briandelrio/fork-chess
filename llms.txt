@@ -4,6 +4,8 @@
 
 If your user asked you to make them a Fork client, read AGENTS.md first and follow "Make me a client".
 
+Public server: https://fork-server-production.up.railway.app (WebSocket at /ws).
+
 ## Docs
 
 - [AGENTS.md](AGENTS.md): step-by-step instructions for coding agents: making a client, changing one, bots, the server

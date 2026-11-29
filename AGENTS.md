@@ -12,13 +12,13 @@ building a bot, and working on the server.
 
 | | |
 | --- | --- |
-| Server | `http://localhost:8787`. **No public server is deployed yet**, so run one locally (step 4 below). |
+| Server | `https://fork-server-production.up.railway.app`, the public network. The starter connects to it by default. |
 | Protocol | [`PROTOCOL.md`](PROTOCOL.md), version 1 |
 | SDK | [`sdk/fork-client.js`](sdk/fork-client.js): one file, no dependencies |
 | Starter client | [`starter/`](starter/): Electron + chessground, about 2,000 lines of plain JavaScript and CSS |
 
-When a public server exists, its URL goes in the table above and in
-`starter/src/config.js` (`DEFAULT_SERVER`), and you should use it.
+To work against your own server instead, run one locally (see "Working on the
+server" below) and launch the client with `FORK_SERVER=http://localhost:8787`.
 
 ---
 
@@ -31,7 +31,7 @@ own. Work fast, don't over-ask, and don't stop until it runs.
 ### 1. Check the tools
 
 ```bash
-node --version   # needs 22.12 or newer
+node --version   # needs 22.13 or newer
 git --version
 ```
 
@@ -65,21 +65,21 @@ git init && git add -A && git commit -qm "Start from the Fork starter client"
 The copy is the user's own project. It doesn't depend on this repository after
 the copy.
 
-### 4. Make sure a server is reachable
+### 4. Make sure the network is reachable
 
 ```bash
-curl -s http://localhost:8787/api/status
+curl -s https://fork-server-production.up.railway.app/api/status
 ```
 
-If that fails, start the reference server from this repository and leave it
-running in the background:
+It should print a small JSON object with `"name":"Fork"`. If it doesn't (no
+internet, or the server is down), start the reference server from this
+repository in the background and add `FORK_SERVER=http://localhost:8787` in
+front of the `npm run selftest` and `npm start` commands below:
 
 ```bash
 npm --prefix server install
 npm run server       # from the repo root; listens on :8787
 ```
-
-If port 8787 is taken, start it with `PORT=8788` and use that address everywhere below.
 
 ### 5. Personalise it
 
@@ -107,12 +107,13 @@ Rules while personalising:
 ### 6. Verify with the self-test, and look at the screenshots
 
 ```bash
-FORK_SERVER=http://localhost:8787 npm run selftest
-FORK_SERVER=http://localhost:8787 npm run selftest -- --theme=light
+npm run selftest
+npm run selftest -- --theme=light
 ```
 
-The self-test creates a throwaway account, plays the house bot through the real
-UI, resigns, and visits every screen. It must print `Self-test passed`.
+The self-test creates a throwaway `selftest-…` account on the network, plays the
+house bot (unrated) through the real UI, resigns, and visits every screen. It
+must print `Self-test passed`.
 
 Then **read the screenshots** in `selftest/` (they're PNGs: open them and look).
 Check both themes. Fix anything that looks broken, cramped, low-contrast or
@@ -127,14 +128,16 @@ npm start
 
 Run it in the background so the window stays open. Then tell the user, briefly:
 
-- the app is open: create an account, then press a time control to find a game,
-  or **Play** next to the house bot to try it alone;
+- the app is open: create an account, then press a time control to find a game
+  against anyone on the network, or **Play** next to the house bot to try it alone;
 - where the client lives and that `npm start` in that folder opens it again;
 - two or three ideas for what to change next (see [`docs/IDEAS.md`](docs/IDEAS.md)).
 
-If a public server isn't deployed yet, also tell them that they're on a local
-server: only people on their machine (or network, if they share the address) can
-play them until there's a public one.
+The network is new, so a pool can take a while to find an opponent. Suggest
+challenging a friend by username, or playing the house bot meanwhile.
+
+If you fell back to a local server in step 4, tell them so: only people who can
+reach their machine can play them until they switch to the public server.
 
 ---
 

@@ -26,15 +26,15 @@ protocol updates can drop in.
 
 ## Checking your changes
 
-With a Fork server running:
-
 ```bash
-FORK_SERVER=http://localhost:8787 npm run selftest
+npm run selftest
 ```
 
-It plays a short game against the house bot through the real UI, visits every
-screen, and saves screenshots to `selftest/`. Add `-- --theme=light` or
-`-- --theme=dark` to check a specific appearance.
+It creates a throwaway account on the server in `src/config.js`, plays a short
+game against the house bot through the real UI, visits every screen, and saves
+screenshots to `selftest/`. Add `-- --theme=light` or `-- --theme=dark` to check
+a specific appearance. Put `FORK_SERVER=http://localhost:8787` in front to test
+against a local server instead.
 
 ## Rules of the road
 

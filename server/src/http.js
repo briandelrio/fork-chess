@@ -61,6 +61,10 @@ async function readBody(req) {
 
 function clientAddress(req, options) {
   if (options.trustProxy) {
+    // Railway's edge sets X-Real-IP; Caddy sets X-Forwarded-For. Both overwrite
+    // whatever the caller sent, so neither can be spoofed from outside.
+    const real = req.headers['x-real-ip'];
+    if (typeof real === 'string' && real) return real.trim();
     const fwd = req.headers['x-forwarded-for'];
     if (typeof fwd === 'string' && fwd) return fwd.split(',')[0].trim();
   }
