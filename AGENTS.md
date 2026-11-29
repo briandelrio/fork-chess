@@ -47,10 +47,13 @@ Ask all three at once, each with a sensible default. If the user already said
 what they want, or said "just do it", skip the questions and use the defaults.
 
 1. **Name.** What should the client be called? Opponents see it next to their
-   name during games. Default: something short you make up from their username
-   or the look they pick.
+   name during games. Default: one short word that fits the look (*Graphite*
+   for minimal monochrome, say). Never use their real name: every opponent
+   sees it.
 2. **Look.** One sentence on the vibe, or pick one: *minimal monochrome* (the
    default), *warm wood and paper*, *dark neon*, *retro pixel*, *soft pastel*.
+   The starter is already monochrome, so even the default needs its own board
+   palette, mark and tuned colour tokens, or it's just the starter renamed.
 3. **Folder.** Where should it live? Default: `~/<name-in-kebab-case>`.
 
 ### 3. Copy the starter and install
@@ -63,7 +66,9 @@ git init && git add -A && git commit -qm "Start from the Fork starter client"
 ```
 
 The copy is the user's own project. It doesn't depend on this repository after
-the copy.
+the copy. Its `.gitignore` keeps `node_modules`, `dist` and `selftest` out of
+git. `npm install` warns that `chessground` is deprecated; that's expected, so
+carry on.
 
 ### 4. Make sure the network is reachable
 
@@ -87,8 +92,9 @@ These are the files to edit, in order of impact:
 
 | File | What to change |
 | --- | --- |
-| `src/config.js` | `CLIENT.name` (required: give it the name from step 2), `CLIENT.mark` (an emoji or glyph), `CLIENT.url` (if they'll publish it), the `BOARDS` palettes (add one that matches the look and make it the `DEFAULT_SETTINGS.board`) |
+| `src/config.js` | `CLIENT.name` (required: give it the name from step 2; it's also the window title), `CLIENT.mark` (an emoji or glyph), `CLIENT.url` (if they'll publish it), the `BOARDS` palettes (add one that matches the look and make it the `DEFAULT_SETTINGS.board`) |
 | `src/styles.css` | The colour tokens at the top (dark and light), fonts, radii, the clock and pool tile styles. This is where most of a look comes from. |
+| `main.js` | `backgroundColor`: set it to your `--bg` for dark and light, so the window doesn't flash the starter's colours at launch |
 | `src/ui/sound.js` | Synthesised sounds; tune them or swap in sample files |
 | `src/screens/*.js` | Layout and wording of each screen |
 
@@ -107,18 +113,21 @@ Rules while personalising:
 ### 6. Verify with the self-test, and look at the screenshots
 
 ```bash
-npm run selftest
+npm run selftest -- --theme=dark
 npm run selftest -- --theme=light
 ```
 
-The self-test creates a throwaway `selftest-…` account on the network, plays the
-house bot (unrated) through the real UI, resigns, and visits every screen. It
-must print `Self-test passed`.
+Run them one after the other. The self-test signs in with a throwaway
+`selftest-…` account (made on the first run, then reused), plays the house bot
+(unrated) through the real UI, resigns, and visits every screen. Each run must
+print `Self-test passed`.
 
-Then **read the screenshots** in `selftest/` (they're PNGs: open them and look).
-Check both themes. Fix anything that looks broken, cramped, low-contrast or
-unlike what the user asked for, and run it again. Passing isn't the bar; looking
-good is.
+Then **read the screenshots** in `selftest/dark/` and `selftest/light/` (they're
+PNGs: open them and look). Fix anything that looks broken, cramped,
+low-contrast or unlike what the user asked for, and run it again. Passing isn't
+the bar; looking good is.
+
+When it looks right, commit it: `git add -A && git commit -qm "Make it <name>"`.
 
 ### 7. Launch it and hand over
 

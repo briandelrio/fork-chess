@@ -1,7 +1,8 @@
 // `npm run selftest`: proves the client works end to end, through the real UI.
-// It creates a throwaway account, plays the house bot by "clicking" moves on the
-// board and pressing the real buttons, then visits every screen. Screenshots land
-// in selftest/*.png (look at them!) and a report in selftest/report.json.
+// It signs in with a throwaway account (made on the first run, then reused), plays
+// the house bot by "clicking" moves on the board and pressing the real buttons,
+// then visits every screen. Screenshots land in selftest/<theme>/*.png (look at
+// them!) next to a report.json.
 //
 // If you add a screen or change a button, keep this passing. Buttons are found by
 // their data-action attribute, so keep those when you restyle.
@@ -64,9 +65,21 @@ export async function runSelftest(app) {
       await snap('1-signin');
     });
 
-    await step(`create a throwaway account on ${prefs.server}`, async () => {
-      const username = `selftest-${Math.random().toString(36).slice(2, 8)}`;
-      await app.authenticate('register', username, `pw-${Math.random().toString(36).slice(2)}`);
+    await step(`sign in with a throwaway account on ${prefs.server}`, async () => {
+      const saved = await window.native.selftestAccount(prefs.server);
+      if (saved) {
+        try {
+          return await app.authenticate('login', saved.username, saved.password);
+        } catch {
+          // The server forgot it (a fresh local database, say): make a new one.
+        }
+      }
+      const account = {
+        username: `selftest-${Math.random().toString(36).slice(2, 8)}`,
+        password: `pw-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`,
+      };
+      await app.authenticate('register', account.username, account.password);
+      await window.native.selftestAccount(prefs.server, account);
     });
 
     await step('connect and reach the lobby', async () => {

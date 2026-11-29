@@ -94,7 +94,7 @@ If it replaces the main public server:
 2. Set `DEFAULT_SERVER` in `starter/src/config.js` to it.
 3. Set `FORK_DONATE_URL` on the server (and `FORK_REPO_URL` if you forked the repository).
 4. Run `npm test`, and the starter's self-test against the public server:
-   `FORK_SERVER=https://play.example.org npm run selftest` in `starter/`.
+   `FORK_SERVER=https://play.example.org npm run selftest -- --theme=dark` in `starter/`.
 
 ## Known limits of this prototype
 
@@ -102,5 +102,6 @@ If it replaces the main public server:
 - One process, so no horizontal scaling. That's fine into the thousands of concurrent players.
 - Fair-play detection, reporting and moderation tools don't exist yet (see `FAIR_PLAY.md`).
 - There's no password reset. Accounts are username and password only.
-- Every client self-test leaves a `selftest-…` account and one unrated game
-  against the house bot. They're harmless, but they pile up.
+- Each client folder's self-test makes one `selftest-…` account, reused on later
+  runs, and every run adds an unrated game against the house bot. They're
+  harmless, but they pile up.

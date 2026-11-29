@@ -87,8 +87,9 @@ npm test
 ```
 
 That runs the protocol tests: a real server and real WebSockets, driven through
-the SDK. For the client, `npm run selftest` in `starter/` plays a real game through
-the UI and saves screenshots of every screen to `starter/selftest/`.
+the SDK. For the client, `npm run selftest -- --theme=dark` (or `light`) in
+`starter/` plays a real game through the UI and saves screenshots of every
+screen to `starter/selftest/dark/` (or `light/`).
 
 ## Free forever
 

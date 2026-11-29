@@ -10,4 +10,5 @@ contextBridge.exposeInMainWorld('native', {
   attention: () => ipcRenderer.invoke('attention'),
   snap: (name) => ipcRenderer.invoke('snap', name),
   selftestDone: (report) => ipcRenderer.invoke('selftestDone', report),
+  selftestAccount: (server, account) => ipcRenderer.invoke('selftestAccount', server, account),
 });

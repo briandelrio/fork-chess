@@ -42,6 +42,7 @@ class App {
   }
 
   async start() {
+    document.title = CLIENT.name;
     const flags = (await window.native?.flags()) ?? {};
     this.flags = flags;
     if (flags.platform === 'darwin') document.body.classList.add('mac');

@@ -3,15 +3,16 @@
 //
 // Flags:
 //   --selftest            play a short game against the house bot, save screenshots
-//                         to selftest/, write selftest/report.json, and exit 0 or 1
-//   --theme=dark|light    force a color scheme (handy for screenshots)
+//                         and report.json to selftest/<theme>/, and exit 0 or 1
+//   --theme=dark|light    force a color scheme (otherwise it follows the system)
 // Environment:
 //   FORK_SERVER           server to use instead of the one in src/config.js
 
 import { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell } from 'electron';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CLIENT } from './src/config.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const selftest = process.argv.includes('--selftest');
@@ -24,8 +25,10 @@ function createWindow() {
     height: 840,
     minWidth: 960,
     minHeight: 660,
-    title: 'Fork',
+    title: CLIENT.name,
     show: false,
+    // What shows for a moment before the page paints: keep it equal to --bg in
+    // src/styles.css (dark first, then light).
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#0a0a0a' : '#ffffff',
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     webPreferences: {
@@ -78,20 +81,46 @@ ipcMain.handle('attention', (e) => {
   else win.flashFrame(true);
 });
 
+// Each theme gets its own folder, so a dark run and a light run don't overwrite
+// each other's screenshots.
+function selftestDir() {
+  const dir = join(here, 'selftest', nativeTheme.shouldUseDarkColors ? 'dark' : 'light');
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
 ipcMain.handle('snap', async (e, name) => {
   const image = await windowOf(e).webContents.capturePage();
-  mkdirSync(join(here, 'selftest'), { recursive: true });
-  const file = join(here, 'selftest', `${name}.png`);
+  const file = join(selftestDir(), `${name}.png`);
   writeFileSync(file, image.toPNG());
   return file;
 });
 
 ipcMain.handle('selftestDone', (e, report) => {
-  mkdirSync(join(here, 'selftest'), { recursive: true });
-  writeFileSync(join(here, 'selftest', 'report.json'), JSON.stringify(report, null, 2));
+  const dir = selftestDir();
+  const shown = `selftest/${basename(dir)}/`;
+  writeFileSync(join(dir, 'report.json'), JSON.stringify(report, null, 2));
   for (const s of report.steps) console.log(`${s.ok ? 'ok  ' : 'FAIL'} ${s.name}${s.error ? `: ${s.error}` : ''}`);
-  console.log(report.ok ? '\nSelf-test passed. Screenshots are in selftest/.' : '\nSelf-test failed. See selftest/report.json and the screenshots in selftest/.');
+  console.log(report.ok ? `\nSelf-test passed. Screenshots are in ${shown}` : `\nSelf-test failed. See ${shown}report.json and the screenshots next to it.`);
   app.exit(report.ok ? 0 : 1);
+});
+
+// The self-test reuses one account per server, kept in selftest/accounts.json
+// (git-ignored), instead of making a new account every run.
+const accountsFile = join(here, 'selftest', 'accounts.json');
+const readAccounts = () => {
+  try {
+    return JSON.parse(readFileSync(accountsFile, 'utf8'));
+  } catch {
+    return {};
+  }
+};
+ipcMain.handle('selftestAccount', (e, server, account) => {
+  const all = readAccounts();
+  if (!account) return all[server] ?? null;
+  mkdirSync(join(here, 'selftest'), { recursive: true });
+  writeFileSync(accountsFile, JSON.stringify({ ...all, [server]: account }, null, 2));
+  return account;
 });
 
 if (selftest) {
