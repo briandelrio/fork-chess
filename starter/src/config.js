@@ -11,7 +11,7 @@ export const CLIENT = {
   mark: '♞', // shown in the top-left corner and on the sign-in screen
 };
 
-/** The Fork server to connect to. FORK_SERVER=... overrides it when launching. */
+/** The Fork server to connect to. Launching with --server=<url> overrides it. */
 export const DEFAULT_SERVER = 'https://fork-server-production.up.railway.app';
 
 /** Board palettes. Add your own: a light square, a dark square, and the two highlight colours. */

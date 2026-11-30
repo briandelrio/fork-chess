@@ -11,6 +11,7 @@
     "postinstall": "install-electron",
     "build": "esbuild src/app.js --bundle --format=iife --target=chrome130 --outfile=dist/app.js --sourcemap --log-level=warning",
     "start": "npm run build && electron .",
+    "open": "npm run build && node launch.mjs",
     "selftest": "npm run build && electron . --selftest"
   },
   "dependencies": {

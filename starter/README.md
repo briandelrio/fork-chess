@@ -5,8 +5,11 @@ as the Fork starter; now it's yours. Change anything.
 
 ```bash
 npm install     # first time only
-npm start
+npm run open    # opens the app and gives the terminal back
 ```
+
+`npm start` opens it attached to the terminal instead, so you can read its
+console output.
 
 ## Where things are
 
@@ -19,7 +22,7 @@ npm start
 | The board itself (drag, highlights, promotion picker) | `src/ui/board.js` |
 | A screen | `src/screens/` (`lobby`, `game`, `history`, `replay`, `settings`, `signin`) |
 | What happens on connect, challenges, toasts | `src/app.js` |
-| Desktop things (window, launch background, file dialogs) | `main.js`, `preload.cjs` |
+| Desktop things (window, launch background, file dialogs) | `main.js`, `preload.cjs`, `launch.mjs` |
 
 `src/net/fork-client.js` is the shared network SDK. Leave it as it is, so
 protocol updates can drop in.
@@ -35,8 +38,8 @@ It signs in to the server in `src/config.js` with a throwaway account (made on
 the first run and kept in `selftest/accounts.json`), plays a short game against
 the house bot through the real UI, visits every screen, and saves screenshots to
 `selftest/dark/` or `selftest/light/`. Without `--theme` it follows your
-system's appearance. Put `FORK_SERVER=http://localhost:8787` in front to test
-against a local server instead.
+system's appearance. Add `--server=http://localhost:8787` to test against a
+local server instead (this works with `npm start` and `npm run open` too).
 
 ## Rules of the road
 

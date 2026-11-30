@@ -5,8 +5,8 @@
 //   --selftest            play a short game against the house bot, save screenshots
 //                         and report.json to selftest/<theme>/, and exit 0 or 1
 //   --theme=dark|light    force a color scheme (otherwise it follows the system)
-// Environment:
-//   FORK_SERVER           server to use instead of the one in src/config.js
+//   --server=<url>        use this server instead of the one in src/config.js
+//                         (the FORK_SERVER environment variable does the same)
 
 import { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell } from 'electron';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,8 @@ import { CLIENT } from './src/config.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const selftest = process.argv.includes('--selftest');
-const theme = process.argv.find((a) => a.startsWith('--theme='))?.split('=')[1];
+const flag = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const theme = flag('theme');
 if (theme === 'dark' || theme === 'light') nativeTheme.themeSource = theme;
 
 function createWindow() {
@@ -60,7 +61,7 @@ const windowOf = (e) => BrowserWindow.fromWebContents(e.sender);
 
 ipcMain.handle('flags', () => ({
   selftest,
-  server: process.env.FORK_SERVER || null,
+  server: flag('server') || process.env.FORK_SERVER || null,
   platform: process.platform,
 }));
 
@@ -125,7 +126,7 @@ ipcMain.handle('selftestAccount', (e, server, account) => {
 
 if (selftest) {
   setTimeout(() => {
-    console.error('Self-test timed out after 120 seconds. Is the server running? (FORK_SERVER, or DEFAULT_SERVER in src/config.js)');
+    console.error('Self-test timed out after 120 seconds. Is the server reachable? (--server=..., or DEFAULT_SERVER in src/config.js)');
     app.exit(1);
   }, 120_000).unref();
 }

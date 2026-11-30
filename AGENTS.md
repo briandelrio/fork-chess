@@ -4,8 +4,9 @@ You're in the Fork repository. Fork is a free chess network: the server is the
 referee (accounts, pairing, clocks, rules, ratings), and every player runs a
 client they own and can change however they like.
 
-Most of the time, your user wants one thing: **"make me a client."** That
-section comes first. The rest of this file covers changing an existing client,
+Most of the time, your user wants one thing: **"make me a client."** If they
+gave you this repository with little else ("start", "go", just the link), that's
+what they mean. That section comes first. The rest of this file covers changing an existing client,
 building a bot, and working on the server.
 
 ## The network
@@ -18,73 +19,95 @@ building a bot, and working on the server.
 | Starter client | [`starter/`](starter/): Electron + chessground, about 2,000 lines of plain JavaScript and CSS |
 
 To work against your own server instead, run one locally (see "Working on the
-server" below) and launch the client with `FORK_SERVER=http://localhost:8787`.
+server" below) and add `--server=http://localhost:8787` when launching the
+client, e.g. `npm start -- --server=http://localhost:8787`.
 
 ---
 
 ## Make me a client
 
-The goal: in about ten minutes, your user has a good-looking desktop chess app
-running, signed in to the network, styled the way they asked, in a folder they
-own. Work fast, don't over-ask, and don't stop until it runs.
+Your user gave you this repository, maybe with a word like "start", "go", "set
+it up" or "make me a client", maybe with nothing else. **They want their own
+Fork chess client.** The goal: in about ten minutes, a good-looking desktop
+chess app is open on their computer, connected to the network, styled the way
+they asked, in a folder they own. Work fast, don't over-ask, and don't stop
+until it's open.
+
+Run the commands below one at a time, exactly as written. They work the same in
+bash, zsh and PowerShell.
 
 ### 1. Check the tools
 
 ```bash
-node --version   # needs 22.13 or newer
+node --version
 git --version
 ```
 
-If Node is missing or old, tell the user how to get it (https://nodejs.org, or
-`brew install node` on a Mac with Homebrew) and wait.
+Node must be **v22.13 or newer**.
 
-If you were given this repository as a link and you're not inside a clone yet,
-clone it first (`git clone <url> fork`) and work from there.
+- **No Node, or an older one:** on a Mac with Homebrew (`brew --version`
+  works), run `brew install node` yourself. On Windows, run
+  `winget install OpenJS.NodeJS.LTS` (the user may have to approve a prompt).
+  Otherwise ask the user to install the LTS from https://nodejs.org and tell
+  you when it's done. If `node --version` still fails or shows the old version
+  afterwards, the user has to quit and reopen their terminal or agent (in
+  Claude Code, `claude --continue` resumes this conversation).
+- **No git:** that's fine. Download the repository as an archive in step 2.
 
-### 2. Ask three things, in one message
+### 2. Get the repository
+
+Skip this if you're already inside a clone.
+
+```bash
+git clone https://github.com/briandelrio/fork-chess.git
+```
+
+Without git, download and unpack it instead (in Windows PowerShell, type
+`curl.exe` rather than `curl`). The folder is then `fork-chess-main`, not
+`fork-chess`:
+
+```bash
+curl -L -o fork-chess.tar.gz https://codeload.github.com/briandelrio/fork-chess/tar.gz/refs/heads/main
+tar -xzf fork-chess.tar.gz
+```
+
+### 3. Ask three things, in one message
 
 Ask all three at once, each with a sensible default. If the user already said
 what they want, or said "just do it", skip the questions and use the defaults.
 
 1. **Name.** What should the client be called? Opponents see it next to their
-   name during games. Default: one short word that fits the look (*Graphite*
-   for minimal monochrome, say). Never use their real name: every opponent
-   sees it.
+   name during games (40 characters at most). Default: one short word that
+   fits the look (*Graphite* for minimal monochrome, say). Never use their real
+   name: every opponent sees it.
 2. **Look.** One sentence on the vibe, or pick one: *minimal monochrome* (the
    default), *warm wood and paper*, *dark neon*, *retro pixel*, *soft pastel*.
    The starter is already monochrome, so even the default needs its own board
    palette, mark and tuned colour tokens, or it's just the starter renamed.
-3. **Folder.** Where should it live? Default: `~/<name-in-kebab-case>`.
+3. **Folder.** Where should it live? Default: a folder named after the client
+   in their home folder (`~/graphite`).
 
-### 3. Copy the starter and install
-
-```bash
-rsync -a --exclude node_modules --exclude dist --exclude selftest starter/ "<folder>/"
-cd "<folder>"
-npm install          # also downloads Electron (about 100 MB, a minute or so)
-git init && git add -A && git commit -qm "Start from the Fork starter client"
-```
-
-The copy is the user's own project. It doesn't depend on this repository after
-the copy. Its `.gitignore` keeps `node_modules`, `dist` and `selftest` out of
-git. `npm install` warns that `chessground` is deprecated; that's expected, so
-carry on.
-
-### 4. Make sure the network is reachable
+### 4. Make the client
 
 ```bash
-curl -s https://fork-server-production.up.railway.app/api/status
+node fork-chess/make-client.mjs --name "<Name>" --dir "<folder>"
 ```
 
-It should print a small JSON object with `"name":"Fork"`. If it doesn't (no
-internet, or the server is down), start the reference server from this
-repository in the background and add `FORK_SERVER=http://localhost:8787` in
-front of the `npm run selftest` and `npm start` commands below:
+From inside the clone it's `node make-client.mjs …`. Add `--mark "♜"` to set
+the glyph shown in the corner. Leave out `--dir` to use the default folder.
 
-```bash
-npm --prefix server install
-npm run server       # from the repo root; listens on :8787
-```
+This one command copies the starter, names it, installs it (downloading
+Electron, about 100 MB), checks that the network answers, and commits. It can
+take a few minutes: **if your shell tool has a timeout, give this command 10
+minutes (600000 ms).** If it's cut off or fails partway, run the same command
+again and it carries on.
+
+It ends by printing the next steps with the exact commands. If it says the
+public server didn't answer, do what it prints: start a local server and add
+`--server=http://localhost:8787` to the later commands.
+
+Then go into the client's folder (`cd "<folder>"`). Everything below happens
+there.
 
 ### 5. Personalise it
 
@@ -92,7 +115,7 @@ These are the files to edit, in order of impact:
 
 | File | What to change |
 | --- | --- |
-| `src/config.js` | `CLIENT.name` (required: give it the name from step 2; it's also the window title), `CLIENT.mark` (an emoji or glyph), `CLIENT.url` (if they'll publish it), the `BOARDS` palettes (add one that matches the look and make it the `DEFAULT_SETTINGS.board`) |
+| `src/config.js` | `CLIENT.mark` (an emoji or glyph), `CLIENT.url` (if they'll publish it), the `BOARDS` palettes (add one that matches the look and make it the `DEFAULT_SETTINGS.board`). `CLIENT.name` is already set; it's also the window title. |
 | `src/styles.css` | The colour tokens at the top (dark and light), fonts, radii, the clock and pool tile styles. This is where most of a look comes from. |
 | `main.js` | `backgroundColor`: set it to your `--bg` for dark and light, so the window doesn't flash the starter's colours at launch |
 | `src/ui/sound.js` | Synthesised sounds; tune them or swap in sample files |
@@ -106,9 +129,10 @@ Rules while personalising:
 - **Custom piece sets**: override chessground's piece backgrounds in CSS, e.g.
   `.cg-wrap piece.pawn.white { background-image: url('assets/pieces/wP.svg'); }`
   for all 12 pieces.
-- **Keep every `data-action` attribute** on buttons; the self-test clicks them.
+- **Keep every `data-action` attribute** on buttons, and the classes the
+  self-test looks for (`signin`, `pool`, `game-row`, `result-card`, `promo`,
+  `promo-btn`, `swatch`).
 - **Don't edit `src/net/fork-client.js`.** It's the shared SDK.
-- **Change `package.json`'s `name` and `productName`** to match the client.
 
 ### 6. Verify with the self-test, and look at the screenshots
 
@@ -127,26 +151,50 @@ PNGs: open them and look). Fix anything that looks broken, cramped,
 low-contrast or unlike what the user asked for, and run it again. Passing isn't
 the bar; looking good is.
 
-When it looks right, commit it: `git add -A && git commit -qm "Make it <name>"`.
+When it looks right, commit it: `git add -A`, then
+`git commit -m "Make it <name>"`. Skip this if there's no git, or if git doesn't
+know the user's name and email. Never change their git settings.
 
-### 7. Launch it and hand over
+### 7. Open it and hand over
 
 ```bash
-npm start
+npm run open
 ```
 
-Run it in the background so the window stays open. Then tell the user, briefly:
+It returns after a few seconds and the window stays open. (`npm start` opens it
+too, but holds the terminal until the app closes.) Then tell the user, briefly:
 
 - the app is open: create an account, then press a time control to find a game
   against anyone on the network, or **Play** next to the house bot to try it alone;
-- where the client lives and that `npm start` in that folder opens it again;
+- where the client lives, and that `npm run open` in that folder opens it again;
 - two or three ideas for what to change next (see [`docs/IDEAS.md`](docs/IDEAS.md)).
 
 The network is new, so a pool can take a while to find an opponent. Suggest
 challenging a friend by username, or playing the house bot meanwhile.
 
-If you fell back to a local server in step 4, tell them so: only people who can
-reach their machine can play them until they switch to the public server.
+If you used a local server in step 4, tell them so: only people who can reach
+their machine can play them until they switch to the public server.
+
+### If something goes wrong
+
+- **`npm` is blocked in PowerShell** ("running scripts is disabled on this
+  system"): type `npm.cmd` instead of `npm`, e.g.
+  `npm.cmd run selftest -- --theme=dark`.
+- **"Electron failed to install correctly"**, or the install was cut off: run
+  the step 4 command again.
+- **The self-test times out signing in or connecting**: the server isn't
+  reachable from here. Run the step 4 command again; it re-checks the network
+  and says what to do.
+- **The self-test fails after you changed the UI**: you removed something it
+  clicks or waits for (see the rules in step 5). `selftest/<theme>/report.json`
+  and `failure.png` next to it show where it stopped.
+- **`npm run open` says the app closed right away**: run `npm start` to see the
+  error.
+- **Linux, Electron exits with a "SUID sandbox helper" error** (Ubuntu 24.04
+  and later): the fix needs the user's password, so ask them to run
+  `sudo chown root node_modules/electron/dist/chrome-sandbox` and then
+  `sudo chmod 4755 node_modules/electron/dist/chrome-sandbox` in the client's
+  folder.
 
 ---
 

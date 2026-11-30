@@ -2,7 +2,7 @@
 
 > A free chess network. The server is the referee (accounts, pairing, clocks, rules, Glicko-2 ratings, PGN archive); every player runs a client they own. Coding agents build clients from the starter in this repository in a few minutes.
 
-If your user asked you to make them a Fork client, read AGENTS.md first and follow "Make me a client".
+If your user gave you this repository (with "start", "go", "make me a client", or nothing else), they want their own Fork client: clone https://github.com/briandelrio/fork-chess.git, read AGENTS.md and follow "Make me a client". The setup is one command: node fork-chess/make-client.mjs --name "<Name>".
 
 Public server: https://fork-server-production.up.railway.app (WebSocket at /ws).
 
@@ -18,5 +18,6 @@ Public server: https://fork-server-production.up.railway.app (WebSocket at /ws).
 
 - [sdk/fork-client.js](sdk/fork-client.js): the client SDK, one file, no dependencies
 - [starter/](starter/): a complete Electron desktop client to copy and customise
+- [make-client.mjs](make-client.mjs): copies, names and installs the starter as a new client
 - [server/](server/): the reference server (Node 22+, SQLite)
 - [examples/random-bot.mjs](examples/random-bot.mjs): a minimal bot

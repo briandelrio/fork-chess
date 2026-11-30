@@ -94,7 +94,7 @@ If it replaces the main public server:
 2. Set `DEFAULT_SERVER` in `starter/src/config.js` to it.
 3. Set `FORK_DONATE_URL` on the server (and `FORK_REPO_URL` if you forked the repository).
 4. Run `npm test`, and the starter's self-test against the public server:
-   `FORK_SERVER=https://play.example.org npm run selftest -- --theme=dark` in `starter/`.
+   `npm run selftest -- --theme=dark --server=https://play.example.org` in `starter/`.
 
 ## Known limits of this prototype
 
