@@ -137,7 +137,8 @@ if (run('npm', ['install', '--no-audit', '--no-fund']).status !== 0) {
 }
 if (!electronOk()) {
   say('\nElectron is missing or half-downloaded; fetching it again.\n');
-  run(process.execPath, [join('node_modules', 'electron', 'install.js')]);
+  // Node itself is a real executable: no shell, so a path like C:\Program Files\nodejs\node.exe works.
+  run(process.execPath, [join('node_modules', 'electron', 'install.js')], { shell: false });
   if (!electronOk()) {
     fail(`Electron still isn't installed. Delete the folder ${join(dir, 'node_modules', 'electron')} and run this same command again.`);
   }
