@@ -27,6 +27,32 @@ A few minutes later you have a desktop app that's yours: name it, theme it,
 add sounds, trainers, stats, a puzzle mode built from your own losses, anything.
 Then play everyone else, whatever they built.
 
+## One game, two clients
+
+The same game at the same moment, as each player sees it. Neither client looks
+like the other, and both play on the same network.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/clients/graphite.png" alt="Graphite: a minimal monochrome chess client in dark mode, showing a flat board and a move list"></td>
+    <td width="50%"><img src="docs/clients/zeus.jpg" alt="Zeus: a comic-style chess client with a 3D board floating in an inked panel and flat, hand-inked cutout pieces"></td>
+  </tr>
+  <tr>
+    <td><b>Graphite</b>, White's view. Built from the one-line prompt above with the default look: quiet, monochrome, flat.</td>
+    <td><b>Zeus</b>, Black's view. The same starter after one more request: a 3D board floating in an inked comic panel, with flat hand-drawn cutout pieces.</td>
+  </tr>
+</table>
+
+Each player also sees which client the other is on ("on Zeus", "on Graphite").
+The players and position in these screenshots are an example.
+
+**The extras other sites charge for are just code in your client.** Engine
+review of your finished games, unlimited analysis, puzzles made from your own
+mistakes, opening trainers, stats on how you play, any board, pieces, sounds or
+layout: ask your agent for it and it's yours. [`docs/IDEAS.md`](docs/IDEAS.md)
+has a list to start from. The one rule: engines and hints only after a game
+ends, never during one ([`docs/FAIR_PLAY.md`](docs/FAIR_PLAY.md)).
+
 ## How it works
 
 ```text
