@@ -44,7 +44,17 @@ like the other, and both play on the same network.
 </table>
 
 Each player also sees which client the other is on ("on Zeus", "on Graphite").
-The players and position in these screenshots are an example.
+
+A third client, in a different game:
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/clients/bitwood.jpg" alt="Bitwood: a chess client showing a photoreal walnut board from straight above, lying on green cloth, with pixel-art pieces in white porcelain and cobalt blue, and the captured pieces lined up on the cloth beside the board"></td>
+    <td width="50%"><b>Bitwood</b>, White's view, playing someone on Zeus. Another take on the same starter: a photoreal walnut board seen from straight above, lying on green baize in window light, with pixel-art pieces in porcelain and cobalt. Captured pieces fly off the board and line up on the cloth.</td>
+  </tr>
+</table>
+
+The players and positions in these screenshots are examples.
 
 **The extras other sites charge for are just code in your client.** Engine
 review of your finished games, unlimited analysis, puzzles made from your own
